@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flippit rules tests</title>
+<pre id="log"></pre>
+<script src="config/rules.js"></script>
+<script src="engine/game.js"></script>
+<script src="tests/rules.js"></script>
+<script>
+const log=document.getElementById('log');
+try {suite(name=>log.textContent+='PASS '+name+'\n');}
+catch (e) {log.textContent+='FAIL '+e.message;throw e;}
+</script>
