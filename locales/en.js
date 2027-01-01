@@ -2,7 +2,7 @@ const Lang = {
   title:'Flippit', teams:['Red','Blue'], turn:'to move', won:'wins',
   menu:'Menu', rules:'Rulebook', close:'Close', restart:'New game',
   confirm:'Start over?', reset:'This will replace the current game.', cancel:'Keep playing',
-  sound:['Sound off','Sound on'], home:'Back to Keyhen', resume:'Resume',
+  sound:['Sound off','Sound on'], audio:'Sound',
   again:'Play again', score:'Safe', board:'Game board', empty:'Empty',
   skinny:'skinny', fat:'fat', dark:'dark', light:'light', safe:'safe',
   select:'Select a piece to move.', stuck:'No moves for this piece. Choose another.',

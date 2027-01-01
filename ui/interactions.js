@@ -5,7 +5,7 @@ let state = Game.start(), selected = null, busy = false;
 const cells = [];
 document.title = document.querySelector('h1').textContent = L.title;
 $('board').ariaLabel = L.board;
-for (const [id,label] of [['book',L.rules],['menu',L.menu],['close',L.close]]) {
+for (const [id,label] of [['book',L.rules],['restart',L.restart],['close',L.close]]) {
   $(id).ariaLabel = $(id).title = label;
 }
 function makeCell(i,split=false) {
@@ -108,26 +108,20 @@ function restart() {
   state=Game.start();selected=null;draw();
 }
 function book() {panel(L.rules,L.book,[[L.close]]);}
-function menu() {
-  panel(L.menu,[],[
-    [L.resume],[L.rules,book],
-    [L.sound[Number(Effects.sound)],()=>{Effects.toggle();menu();}],
-    [L.restart,()=>panel(L.confirm,[['',L.reset]],[[L.cancel],[L.restart,restart]])]
-  ]);
-  const home=document.createElement('a');
-  home.href=location.protocol==='file:'?'../keyhen.github.io/index.html':'../';
-  home.textContent=L.home;
-  $('content').append(home);
+function soundLabel() {
+  $('sound').title=L.sound[Number(Effects.sound)];
+  $('sound').setAttribute('aria-label',L.audio);
+  $('sound').setAttribute('aria-pressed',String(Effects.sound));
 }
 async function commit(action) {
   const outcome=Game.play(state,action);
   busy=true;
-  $('book').disabled=$('menu').disabled=true;
+  $('book').disabled=$('restart').disabled=true;
   cells.forEach(c=>c.classList.remove('selected','legal'));
   try {await Effects.run(cells,outcome);}
   finally {
     state=outcome.next;selected=null;busy=false;
-    $('book').disabled=$('menu').disabled=false;
+    $('book').disabled=$('restart').disabled=false;
     draw();
     if (state.result) panel($('turn').textContent,[['',L[state.result.reason]]],[[L.again,restart],[L.close]]);
   }
@@ -142,7 +136,9 @@ function select(i) {
 }
 $('close').onclick=()=>dialog.close();
 $('book').onclick=book;
-$('menu').onclick=menu;
+$('restart').onclick=()=>panel(L.confirm,[['',L.reset]],[[L.cancel],[L.restart,restart]]);
+$('sound').onclick=()=>{Effects.toggle();soundLabel();};
+soundLabel();
 document.addEventListener('keydown',e=>{
   if (e.key==='Escape' && !busy && !dialog.open) {selected=null;draw();}
 });

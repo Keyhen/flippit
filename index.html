@@ -6,12 +6,17 @@
 <link rel="stylesheet" href="styles/theme.css">
 <link rel="stylesheet" href="styles/layout.css">
 <link rel="stylesheet" href="styles/pieces.css">
-<main>
-  <header>
+<link rel="stylesheet" href="shared/game-header.css">
+<header data-keyhen>
+  <h1></h1>
+  <nav class="kh-tools">
     <button id="book"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg></button>
-    <h1></h1>
-    <button id="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </header>
+    <button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="restart"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+  </nav>
+</header>
+<script src="shared/game-header.js"></script>
+<main>
   <section id="scores"></section>
   <div class="stage"><div class="frame"><div id="board" role="group"></div></div></div>
   <footer aria-live="polite"><strong id="turn"></strong><span id="hint"></span></footer>

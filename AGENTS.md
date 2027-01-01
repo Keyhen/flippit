@@ -1,5 +1,7 @@
 # Flippit contributor guide
 
+- shared/game-header.* comes from ../keyhen.github.io/shared/. Sync there with node shared/sync.cjs flippit. Theme locally in styles/layout.css.
+
 - Keep classic scripts and relative paths working offline from file URLs. No required packages.
 - Keep game state and valid moves independent of presentation. Game.play returns a new state and an effect description.
 - Update locales/en.js, docs/rules.md and tests/rules.js with gameplay changes. Keep proposed rules distinct from implemented experiments.
